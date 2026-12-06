@@ -4,3 +4,7 @@ dist-ssr
 *.local
 .DS_Store
 .vite
+
+# Entorno para scripts/generar-video-demo.py
+.venv-video
+__pycache__/

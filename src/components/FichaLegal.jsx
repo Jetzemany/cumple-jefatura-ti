@@ -11,17 +11,17 @@ import { UNIDADES } from '../data/config.js'
 const RANGOS = {
   constitucional: {
     etiqueta: 'Norma Fundamental',
-    color: '#34d399',
+    color: '#15803D',
     estrellas: 4,
     glifo: '⬟',
   },
-  penal: { etiqueta: 'Ley Penal Federal', color: '#fb7185', estrellas: 3, glifo: '§' },
-  nom: { etiqueta: 'Norma Oficial', color: '#a78bfa', estrellas: 3, glifo: '◉' },
-  federal: { etiqueta: 'Ley Federal', color: '#38bdf8', estrellas: 3, glifo: '§' },
-  tratado: { etiqueta: 'Tratado Internacional', color: '#f472b6', estrellas: 2, glifo: '⌘' },
-  deontologico: { etiqueta: 'Código Deontológico', color: '#fbbf24', estrellas: 2, glifo: '✦' },
-  contractual: { etiqueta: 'Instrumento Contractual', color: '#2dd4bf', estrellas: 2, glifo: '⎆' },
-  doctrina: { etiqueta: 'Doctrina / Marco', color: '#94a3b8', estrellas: 1, glifo: '◈' },
+  penal: { etiqueta: 'Ley Penal Federal', color: '#B91C1C', estrellas: 3, glifo: '§' },
+  nom: { etiqueta: 'Norma Oficial', color: '#6D28D9', estrellas: 3, glifo: '◉' },
+  federal: { etiqueta: 'Ley Federal', color: '#1E3A5F', estrellas: 3, glifo: '§' },
+  tratado: { etiqueta: 'Tratado Internacional', color: '#BE185D', estrellas: 2, glifo: '⌘' },
+  deontologico: { etiqueta: 'Código Deontológico', color: '#B45309', estrellas: 2, glifo: '✦' },
+  contractual: { etiqueta: 'Instrumento Contractual', color: '#0F766E', estrellas: 2, glifo: '⎆' },
+  doctrina: { etiqueta: 'Doctrina / Marco', color: '#57534E', estrellas: 1, glifo: '◈' },
 }
 
 /** El orden de las comprobaciones importa: de lo más específico a lo general. */
@@ -38,10 +38,10 @@ export function clasificar(naturaleza = '') {
 }
 
 const ACENTO_UNIDAD = {
-  cyan: '#22d3ee',
-  violet: '#a78bfa',
-  rose: '#fb7185',
-  amber: '#fbbf24',
+  cyan: '#1E3A5F',
+  violet: '#6D28D9',
+  rose: '#B91C1C',
+  amber: '#B45309',
 }
 
 /**
@@ -86,7 +86,7 @@ export default function FichaLegal({ ficha, compacta = false, bloqueada = false 
 
   const unidad = UNIDADES[ficha.unidad]
   const rango = clasificar(ficha.naturaleza)
-  const acento = ACENTO_UNIDAD[unidad?.acento] ?? '#22d3ee'
+  const acento = ACENTO_UNIDAD[unidad?.acento] ?? '#1E3A5F'
 
   if (bloqueada) {
     return (
@@ -132,7 +132,7 @@ export default function FichaLegal({ ficha, compacta = false, bloqueada = false 
             <span
               key={i}
               className="text-[8px] leading-none"
-              style={{ color: i < rango.estrellas ? rango.color : '#1e293b' }}
+              style={{ color: i < rango.estrellas ? rango.color : '#D6CFC0' }}
             >
               ◆
             </span>

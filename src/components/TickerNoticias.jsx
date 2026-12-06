@@ -21,8 +21,8 @@ export default function TickerNoticias({ partida }) {
   return (
     <div className="flex shrink-0 items-stretch border-t border-white/10 bg-slate-900/90">
       <div className="flex shrink-0 items-center gap-2 bg-rose-600 px-3 py-1.5">
-        <span className="pulso-peligro h-1.5 w-1.5 rounded-full bg-white" />
-        <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white">
+        <span className="pulso-peligro h-1.5 w-1.5 rounded-full bg-[#FBF8F1]" />
+        <span className="text-[10px] font-black uppercase tracking-[0.14em] text-[#FBF8F1]">
           Sigma&nbsp;Noticias
         </span>
       </div>

@@ -204,6 +204,49 @@ function Accesorio({ tipo, cfg }) {
   return null
 }
 
+export const colorDeRol = (rol) => (ROLES[rol] ?? ROLES.default).anillo
+
+/**
+ * El retrato en sí, como grupo SVG de 64 × 64. Se exporta aparte para que el
+ * mapa de la oficina pueda incrustarlo dentro de su propio SVG.
+ */
+export function FiguraAvatar({ rol = 'default', expresion = 'neutral' }) {
+  const cfg = ROLES[rol] ?? ROLES.default
+  const urgente = expresion === 'urgente' || expresion === 'enojado'
+
+  return (
+    <g>
+        <rect width="64" height="64" fill="#E9E2D3" />
+        <circle cx="32" cy="30" r="27" fill={`${cfg.anillo}24`} />
+
+        {/* Torso y ropa */}
+        <path d="M10 64c0-11 10-17 22-17s22 6 22 17z" fill={cfg.ropa} />
+        <path d="M26 48l6 8 6-8-6-3z" fill="#f8fafc" opacity="0.18" />
+        {cfg.accesorio === 'corbata' && (
+          <path d="M32 47l3 3-2 10h-2l-2-10z" fill={cfg.detalle} />
+        )}
+
+        {/* Cuello y cabeza */}
+        <path d="M27 40h10v9h-10z" fill={cfg.piel} opacity="0.85" />
+        <ellipse cx="32" cy="33" rx="14" ry="15.5" fill={cfg.piel} />
+
+        <Peinado tipo={cfg.peinado} color={cfg.cabello} />
+        <Cejas expresion={expresion} color={cfg.cabello} />
+        <Ojos expresion={expresion} />
+        <Boca expresion={expresion} />
+        <Accesorio tipo={cfg.accesorio} cfg={cfg} />
+
+        {/* Rubor de tensión */}
+        {urgente && (
+          <g fill="#ef4444" opacity="0.16">
+            <ellipse cx="21" cy="38" rx="3.4" ry="2.2" />
+            <ellipse cx="43" cy="38" rx="3.4" ry="2.2" />
+          </g>
+        )}
+    </g>
+  )
+}
+
 export default function Avatar({
   rol = 'default',
   expresion = 'neutral',
@@ -234,35 +277,9 @@ export default function Avatar({
         role="img"
         aria-label={`Avatar de ${nombre || rol}, expresión ${expresion}`}
         className="overflow-hidden rounded-full"
-        style={{ boxShadow: `inset 0 0 0 1.5px ${cfg.anillo}40` }}
+        style={{ boxShadow: `inset 0 0 0 1.5px ${cfg.anillo}66` }}
       >
-        <rect width="64" height="64" fill="#0f172a" />
-        <circle cx="32" cy="30" r="27" fill={`${cfg.anillo}14`} />
-
-        {/* Torso y ropa */}
-        <path d="M10 64c0-11 10-17 22-17s22 6 22 17z" fill={cfg.ropa} />
-        <path d="M26 48l6 8 6-8-6-3z" fill="#f8fafc" opacity="0.18" />
-        {cfg.accesorio === 'corbata' && (
-          <path d="M32 47l3 3-2 10h-2l-2-10z" fill={cfg.detalle} />
-        )}
-
-        {/* Cuello y cabeza */}
-        <path d="M27 40h10v9h-10z" fill={cfg.piel} opacity="0.85" />
-        <ellipse cx="32" cy="33" rx="14" ry="15.5" fill={cfg.piel} />
-
-        <Peinado tipo={cfg.peinado} color={cfg.cabello} />
-        <Cejas expresion={expresion} color={cfg.cabello} />
-        <Ojos expresion={expresion} />
-        <Boca expresion={expresion} />
-        <Accesorio tipo={cfg.accesorio} cfg={cfg} />
-
-        {/* Rubor de tensión */}
-        {urgente && (
-          <g fill="#ef4444" opacity="0.16">
-            <ellipse cx="21" cy="38" rx="3.4" ry="2.2" />
-            <ellipse cx="43" cy="38" rx="3.4" ry="2.2" />
-          </g>
-        )}
+        <FiguraAvatar rol={rol} expresion={expresion} />
       </svg>
     </span>
   )

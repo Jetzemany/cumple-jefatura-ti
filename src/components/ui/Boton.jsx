@@ -2,13 +2,13 @@ import { sfx } from '../../engine/sonido.js'
 
 const VARIANTES = {
   primario:
-    'bg-cyan-500 text-slate-950 hover:bg-cyan-400 focus-visible:outline-cyan-400 font-semibold shadow-lg shadow-cyan-500/20 active:scale-[0.97]',
+    'bg-cyan-500 text-slate-950 hover:bg-cyan-400 focus-visible:outline-cyan-400 font-semibold shadow-md shadow-cyan-500/25 active:scale-[0.97]',
   secundario:
     'bg-slate-800 text-slate-100 hover:bg-slate-700 ring-1 ring-white/10 focus-visible:outline-slate-400 active:scale-[0.97]',
   fantasma:
     'bg-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5 focus-visible:outline-slate-500 active:scale-[0.97]',
   peligro:
-    'bg-rose-600/90 text-white hover:bg-rose-500 focus-visible:outline-rose-400 font-medium active:scale-[0.97]',
+    'bg-rose-600/90 text-[#FBF8F1] hover:bg-rose-500 focus-visible:outline-rose-400 font-medium active:scale-[0.97]',
 }
 
 const TAMANOS = {

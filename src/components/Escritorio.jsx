@@ -6,7 +6,7 @@ import { progresoExpediente } from '../engine/selectores.js'
 import { sfx } from '../engine/sonido.js'
 import Panel from './ui/Panel.jsx'
 import Boton from './ui/Boton.jsx'
-import Bandeja from './Bandeja.jsx'
+import OficinaMapa from './OficinaMapa.jsx'
 import VisorArtefacto from './VisorArtefacto.jsx'
 import Dictamen from './Dictamen.jsx'
 import Medidores from './Medidores.jsx'
@@ -81,6 +81,14 @@ export default function Escritorio() {
     sfx.abrir()
     despachar({ tipo: 'ABRIR_ARTEFACTO', id })
   }
+
+  const abrirExpediente = () => {
+    sfx.abrir()
+    setExpedienteAbierto(true)
+  }
+
+  // Mientras hay un panel encima, el avatar no se mueve ni dispara casos.
+  const mapaBloqueado = Boolean(artefacto || ui.dictamenActivo || expedienteAbierto)
 
   const consultarFicha = (id) => {
     sfx.abrir()
@@ -168,27 +176,61 @@ export default function Escritorio() {
         </div>
       )}
 
-      <main className="grid min-h-0 flex-1 gap-3 p-3 lg:grid-cols-[310px_1fr_250px]">
-        <Panel titulo={`Bandeja · ${partida.pendientes.length} sin atender`} className="min-h-0">
-          <Bandeja
-            pendientes={partida.pendientes}
-            resueltos={partida.resueltos}
-            abierto={ui.artefactoAbierto}
-            onAbrir={abrirArtefacto}
-          />
-        </Panel>
-
-        <Panel className="min-h-0" cuerpoClassName="h-full">
-          <VisorArtefacto
-            artefacto={artefacto}
-            fichasDesbloqueadas={partida.fichasDesbloqueadas}
-            onConsultarFicha={consultarFicha}
-            onEjecutar={(artefactoId, accionId) =>
-              despachar({ tipo: 'EJECUTAR_ACCION', artefactoId, accionId })
+      <main className="grid min-h-0 flex-1 gap-3 p-3 lg:grid-cols-[1fr_250px]">
+        <div className="relative min-h-0">
+          {/* El caso abierto se superpone al mapa, incluido su encabezado. */}
+          <Panel
+            titulo={`Oficina · ${partida.pendientes.length} asuntos sin atender`}
+            acciones={
+              <span className="hidden font-mono text-[10px] uppercase tracking-wider text-slate-500 sm:inline">
+                WASD / flechas · clic o toque para caminar · E para atender
+              </span>
             }
-            sinTiempo={sinTiempo}
-          />
-        </Panel>
+            className="h-full"
+            cuerpoClassName="relative overflow-hidden"
+          >
+            <OficinaMapa
+              key={partida.acto}
+              acto={partida.acto}
+              pendientes={partida.pendientes}
+              resueltos={partida.resueltos}
+              expediente={progreso}
+              bloqueado={mapaBloqueado}
+              onAbrirCaso={abrirArtefacto}
+              onAbrirExpediente={abrirExpediente}
+            />
+          </Panel>
+
+          {artefacto && (
+            <div className="animar-entrada absolute inset-y-0 right-0 z-20 flex w-full max-w-[560px] flex-col overflow-hidden rounded-xl border-2 border-[#1E3A5F] bg-slate-900 shadow-2xl">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-slate-800/60 px-4 py-2">
+                <button
+                  onClick={() => {
+                    sfx.clic()
+                    despachar({ tipo: 'CERRAR_ARTEFACTO' })
+                  }}
+                  className="rounded-md px-2 py-1 text-xs font-semibold text-cyan-300 ring-1 ring-cyan-500/30 transition-colors hover:bg-cyan-500/10"
+                >
+                  ← Volver a la oficina
+                </button>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  Folio {artefacto.id}
+                </span>
+              </div>
+              <div className="min-h-0 flex-1">
+                <VisorArtefacto
+                  artefacto={artefacto}
+                  fichasDesbloqueadas={partida.fichasDesbloqueadas}
+                  onConsultarFicha={consultarFicha}
+                  onEjecutar={(artefactoId, accionId) =>
+                    despachar({ tipo: 'EJECUTAR_ACCION', artefactoId, accionId })
+                  }
+                  sinTiempo={sinTiempo}
+                />
+              </div>
+            </div>
+          )}
+        </div>
 
         <div className="hidden min-h-0 flex-col gap-3 lg:flex">
           <Panel titulo="Estado del área">

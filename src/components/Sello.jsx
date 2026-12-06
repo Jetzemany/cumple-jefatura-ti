@@ -4,10 +4,10 @@
  */
 
 export const SELLOS = {
-  correcta: { texto: 'DECISIÓN APROBADA', color: '#34d399', glifo: '✓' },
-  insuficiente: { texto: 'MITIGADO', color: '#fbbf24', glifo: '≈' },
-  incorrecta: { texto: 'RIESGO DETECTADO', color: '#fb7185', glifo: '!' },
-  omision: { texto: 'SIN ATENDER', color: '#94a3b8', glifo: '—' },
+  correcta: { texto: 'DECISIÓN APROBADA', color: '#15803D', glifo: '✓' },
+  insuficiente: { texto: 'MITIGADO', color: '#B45309', glifo: '≈' },
+  incorrecta: { texto: 'RIESGO DETECTADO', color: '#B91C1C', glifo: '!' },
+  omision: { texto: 'SIN ATENDER', color: '#57534E', glifo: '—' },
 }
 
 export default function Sello({ veredicto, className = '' }) {
@@ -30,7 +30,7 @@ export default function Sello({ veredicto, className = '' }) {
           style={{
             borderColor: sello.color,
             boxShadow: `0 0 26px ${sello.color}40, inset 0 0 18px ${sello.color}1f`,
-            background: 'rgba(2, 6, 23, 0.72)',
+            background: 'rgba(251, 248, 241, 0.96)',
           }}
         >
           <span className="text-2xl font-black leading-none">{sello.glifo}</span>
